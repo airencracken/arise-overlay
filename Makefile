@@ -1,4 +1,4 @@
-VERSION ?= 0.0.60
+VERSION ?= 0.0.61
 PACKAGE ?= arise
 DISTDIR ?= /tmp/arise-overlay-distfiles-$(VERSION)
 
