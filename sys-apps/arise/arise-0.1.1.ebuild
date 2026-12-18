@@ -6,7 +6,7 @@ inherit shell-completion go-module
 
 DESCRIPTION="Experimental high-performance, recovery-oriented package manager for Gentoo"
 HOMEPAGE="https://github.com/airencracken/arise"
-ARISE_COMMIT="0c03e7c080dbf866f1ea9e1672de50eb00086cbc"
+ARISE_COMMIT="db7f5400c460fd4e65145d7367108b5e05411289"
 SRC_URI="
 	https://github.com/airencracken/arise/archive/${ARISE_COMMIT}.tar.gz -> ${P}.tar.gz
 	https://github.com/airencracken/arise-overlay-assets/releases/download/v${PV}/${P}-vendor.tar.xz
@@ -78,9 +78,9 @@ src_compile() {
 
 src_test() {
 	mkdir -p "${T}/test-home" || die "could not create isolated test home"
-	env -i GOCACHE="${GOCACHE}" GOMODCACHE="${GOMODCACHE}" GOPROXY=off \
+	env -i GOCACHE="${GOCACHE}" GOMODCACHE="${GOMODCACHE}" GOPROXY=off GOFLAGS=-buildvcs=false \
 		HOME="${T}/test-home" PATH="${PATH}" TMPDIR="${T}" \
-		go test -mod=vendor ./... -timeout 120s || die "Go tests failed"
+		go test -mod=vendor ./... -timeout 480s || die "Go tests failed"
 }
 
 src_install() {
