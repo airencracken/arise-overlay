@@ -61,6 +61,8 @@ Arise remains experimental and the versioned release is testing-keyworded for
 - `pie`: build a position-independent executable instead of the default
   standalone recovery binary.
 - `rsync`: install the optional rsync repository transport.
+- Enable `tui` on the live source ebuild for `arise explore @world` and
+  `arise history --tui`. The default build leaves out the terminal UI.
 - `test`: run the upstream non-live test suite.
 
 The default binary is statically linked. The ebuild explicitly selects Go's

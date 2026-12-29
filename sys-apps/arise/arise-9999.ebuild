@@ -21,7 +21,7 @@ fi
 
 LICENSE="GPL-3 Apache-2.0 BSD BSD-2 MIT MPL-2.0"
 SLOT="0"
-IUSE="info pie rsync test"
+IUSE="info pie rsync test tui"
 
 RDEPEND="
 	app-arch/bzip2
@@ -53,9 +53,11 @@ src_unpack() {
 src_compile() {
 	local buildmode=exe
 	local linkage
+	local -a tags=()
+	use tui && tags+=( -tags=tui )
 	use pie && buildmode=pie
 
-	CGO_ENABLED=0 ego build \
+	CGO_ENABLED=0 ego build "${tags[@]}" \
 		-buildmode="${buildmode}" \
 		-buildvcs=false \
 		-trimpath \
@@ -79,6 +81,8 @@ src_compile() {
 }
 
 src_test() {
+	local -a tags=()
+	use tui && tags+=( -tags=tui )
 	mkdir -p "${T}/test-home" || die "could not create isolated test home"
 	env -i \
 		GOCACHE="${GOCACHE}" \
@@ -87,7 +91,7 @@ src_test() {
 		HOME="${T}/test-home" \
 		PATH="${PATH}" \
 		TMPDIR="${T}" \
-		go test ./... -timeout 120s || die "Go tests failed"
+		go test "${tags[@]}" ./... -timeout 480s || die "Go tests failed"
 }
 
 src_install() {

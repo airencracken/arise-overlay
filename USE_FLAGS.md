@@ -10,6 +10,8 @@ belong in the ebuild's USE surface.
 - `pie`: build a position-independent executable instead of the default
   standalone recovery binary.
 - `rsync`: install `net-misc/rsync` for rsync repository transport.
+- Enable `tui` on the live source ebuild for `arise explore @world` and
+  `arise history --tui`. The default build leaves out the terminal UI.
 - `test`: run the upstream unit, adversarial, and non-live integration suite
   through Portage's standard test phase.
 

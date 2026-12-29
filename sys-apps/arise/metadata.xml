@@ -8,6 +8,7 @@
 	<use>
 		<flag name="info">Build and install the GNU Info manual.</flag>
 		<flag name="rsync">Install <pkg>net-misc/rsync</pkg> for synchronizing repositories over the rsync transport.</flag>
+		<flag name="tui">Build the interactive dependency explorer and live merge monitor.</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">airencracken/arise</remote-id>
