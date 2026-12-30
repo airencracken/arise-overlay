@@ -6,7 +6,7 @@ inherit shell-completion go-module
 
 DESCRIPTION="Experimental high-performance, recovery-oriented package manager for Gentoo"
 HOMEPAGE="https://github.com/airencracken/arise"
-ARISE_COMMIT="a509c2d2a0417bc8be576d2977a18500f02efbb5"
+ARISE_COMMIT="8a440dbc0aa63f9fd4827fb520fa01025a88f1e9"
 SRC_URI="
 	https://github.com/airencracken/arise/archive/${ARISE_COMMIT}.tar.gz -> ${P}.tar.gz
 	https://github.com/airencracken/arise-overlay-assets/releases/download/v${PV}/${P}-vendor.tar.xz
@@ -16,7 +16,7 @@ S="${WORKDIR}/arise-${ARISE_COMMIT}"
 LICENSE="GPL-3 Apache-2.0 BSD BSD-2 MIT MPL-2.0"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="info pie rsync test"
+IUSE="info pie rsync test tui"
 RDEPEND="
 	!sys-apps/arise-bin
 	app-arch/bzip2
@@ -59,8 +59,10 @@ src_prepare() {
 src_compile() {
 	local buildmode=exe
 	local linkage
+	local -a tags=()
+	use tui && tags+=( -tags=tui )
 	use pie && buildmode=pie
-	CGO_ENABLED=0 GOPROXY=off ego build \
+	CGO_ENABLED=0 GOPROXY=off ego build "${tags[@]}" \
 		-mod=vendor -buildmode="${buildmode}" -buildvcs=false -trimpath \
 		-ldflags="-X main.version=${PV}" -o arise ./cmd/arise/
 	linkage=$(file arise) || die "could not inspect built binary"
@@ -77,10 +79,12 @@ src_compile() {
 }
 
 src_test() {
+	local -a tags=()
+	use tui && tags+=( -tags=tui )
 	mkdir -p "${T}/test-home" || die "could not create isolated test home"
 	env -i GOCACHE="${GOCACHE}" GOMODCACHE="${GOMODCACHE}" GOPROXY=off GOFLAGS=-buildvcs=false \
 		HOME="${T}/test-home" PATH="${PATH}" TMPDIR="${T}" \
-		go test -mod=vendor ./... -timeout 480s || die "Go tests failed"
+		go test -mod=vendor "${tags[@]}" ./... -timeout 480s || die "Go tests failed"
 }
 
 src_install() {
