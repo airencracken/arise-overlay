@@ -42,3 +42,7 @@ clean:
 		*) echo "Refusing to clean non-Arise DISTDIR=$(DISTDIR)"; exit 1 ;; \
 	esac
 	rm -rf -- "$(DISTDIR)"
+
+.PHONY: check-companions
+check-companions:
+	bash scripts/test-companions.sh

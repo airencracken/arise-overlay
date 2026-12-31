@@ -77,9 +77,35 @@ publication gates are maintained in
 [`BINARY_RELEASE_CONTRACT.md`](BINARY_RELEASE_CONTRACT.md).
 
 See `USE_FLAGS.md` for the longer-term capability policy.
-Core archive formats currently use the system `tar`, `xz`, and `bzip2` tools;
-the long-term direction is native Go implementations and removal of those
-runtime dependencies, not optional format USE flags.
+Arise has built-in readers for gzip, bzip2, and zstd binary packages.
+Individual ebuilds can still call system tools during builds.
+
+## Live companion packages
+
+- [Awaken](https://github.com/airencracken/awaken) checks a mounted
+  destination and reviews Gentoo stage archives without extracting them.
+- [Maize](https://github.com/airencracken/maize) reviews kernel configuration
+  and boot requirements.
+
+Both live packages follow upstream master. Accept live keywords only for
+the specific packages you plan to test. For example, add these entries
+under `/etc/portage/package.accept_keywords`.
+
+```text
+=sys-apps/awaken-9999::arise-overlay **
+=sys-apps/maize-9999::arise-overlay **
+```
+
+Review the plan first.
+
+```sh
+arise --pretend =sys-apps/awaken-9999 =sys-apps/maize-9999
+```
+
+Both build static executables by default. Enable `tui` for interactive
+review in the same executable. For example, run `awaken plan --target
+/mnt/gentoo --tui` or `maize review --tui`. A static executable can still
+need external tools. Awaken uses xz and zstd for those archive formats.
 
 ## Maintenance
 

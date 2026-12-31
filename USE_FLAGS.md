@@ -4,7 +4,17 @@ USE flags must correspond to a real optional capability, dependency boundary,
 or build-time behavior. Runtime preferences such as color and job count do not
 belong in the ebuild's USE surface.
 
-## Current flags
+## Awaken and Maize
+
+The live companion ebuilds support `static` (enabled by default), `tui`
+(disabled by default), and `test`. Disabling `static` selects PIE mode
+and requires the system loader. Neither combination changes the command
+name. To test the four combinations per package, set `AWAKEN_SOURCE_DIR`
+and `MAIZE_SOURCE_DIR` to local Git checkouts and run
+`make check-companions`. The harness uses their committed HEADs and stages
+the executables in a temporary directory.
+
+## Current Arise flags
 
 - `info`: build and install the GNU Info manual.
 - `pie`: build a position-independent executable instead of the default

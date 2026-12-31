@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>airencracken@users.noreply.github.com</email>
+		<name>Airen Cracken</name>
+	</maintainer>
+	<use>
+		<flag name="tui">Review kernel configurations and proposed changes in an interactive terminal.</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">airencracken/maize</remote-id>
+	</upstream>
+</pkgmetadata>
