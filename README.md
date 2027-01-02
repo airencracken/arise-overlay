@@ -80,27 +80,27 @@ See `USE_FLAGS.md` for the longer-term capability policy.
 Arise has built-in readers for gzip, bzip2, and zstd binary packages.
 Individual ebuilds can still call system tools during builds.
 
-## Live companion packages
+## Companion packages
 
-- [Awaken](https://github.com/airencracken/awaken) checks a mounted
-  destination and reviews Gentoo stage archives without extracting them.
-- [Maize](https://github.com/airencracken/maize) reviews kernel configuration
-  and boot requirements.
+[Awaken](https://github.com/airencracken/awaken) checks a mounted
+installation before reboot. [Maize](https://github.com/airencracken/maize)
+compares the target kernel with the hardware in use. Both release ebuilds
+build from pinned source and vendored Go modules.
 
-Both live packages follow upstream master. Accept live keywords only for
-the specific packages you plan to test. For example, add these entries
-under `/etc/portage/package.accept_keywords`.
+To try the releases on amd64, add only the entries you need under
+`/etc/portage/package.accept_keywords`.
 
 ```text
-=sys-apps/awaken-9999::arise-overlay **
-=sys-apps/maize-9999::arise-overlay **
+=sys-apps/awaken-0.2.0::arise-overlay ~amd64
+=sys-apps/maize-0.3.1::arise-overlay ~amd64
 ```
-
-Review the plan first.
 
 ```sh
-arise --pretend =sys-apps/awaken-9999 =sys-apps/maize-9999
+arise --pretend =sys-apps/awaken-0.2.0 =sys-apps/maize-0.3.1
 ```
+
+To follow upstream master instead, use the corresponding `-9999`
+version and its explicit `**` keyword exception.
 
 Both build static executables by default. Enable `tui` for interactive
 review in the same executable. For example, run `awaken plan --target
@@ -111,6 +111,8 @@ need external tools. Awaken uses xz and zstd for those archive formats.
 
 ```bash
 make check
+# Exercise the release ebuilds with both source and vendor archives present
+COMPANION_DISTDIR=/absolute/path/to/distfiles make check-companions
 make manifest VERSION=0.0.1
 make manifest PACKAGE=arise-bin VERSION=0.0.23
 make local-build ARISE_SOURCE_DIR=/path/to/arise
